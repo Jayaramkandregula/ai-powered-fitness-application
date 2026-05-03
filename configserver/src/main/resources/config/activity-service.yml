@@ -1,0 +1,23 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017
+      database: fitnessactivity
+  kafka:
+    producer:
+      bootstrap-servers : localhost:9092,localhost:9093,localhost:9094
+      key-serializer: org.apache.kafka.common.serialization.IntegerSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    admin:
+      properties:
+        bootstrap-servers : localhost:9092,localhost:9093,localhost:9094
+server:
+  port: 8082
+eureka:
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:localhost:${server.port}
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
